@@ -1,0 +1,50 @@
+<UserControl x:Class="UniversityMenuApp.Views.TeachersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:UniversityMenuApp.ViewModels"
+             xmlns:models="clr-namespace:UniversityMenuApp.Models">
+
+    <UserControl.DataContext>
+        <vm:TeachersViewModel/>
+    </UserControl.DataContext>
+
+    <Grid Margin="24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <TextBlock Text="Mantenimiento de Maestros"
+                   FontSize="22"
+                   FontWeight="SemiBold"/>
+
+        <!-- DataGrid -->
+        <DataGrid Grid.Row="1"
+                  Margin="0,14,0,0"
+                  ItemsSource="{Binding Teachers}"
+                  SelectedItem="{Binding SelectedTeacher, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="True">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"
+                                    Width="80"/>
+
+                <DataGridTextColumn Header="Nombre"
+                                    Binding="{Binding FullName}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="Email"
+                                    Binding="{Binding Email}"
+                                    Width="*"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </Grid>
+</UserControl>
